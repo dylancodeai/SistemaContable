@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Contable</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Sistema de Control Financiero</h1>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- FORMULARIO -->
+        <section class="formulario">
+            <h2>Registrar Movimiento</h2>
+
+            <form id="formulario">
+
+                <div class="grupo">
+                    <label>Tipo</label>
+                    <select id="tipo">
+                        <option value="ingreso">Ingreso</option>
+                        <option value="egreso">Egreso</option>
+                    </select>
+                </div>
+
+                <div class="grupo">
+                    <label>Descripción</label>
+                    <input type="text" id="descripcion" required>
+                </div>
+
+                <div class="grupo">
+                    <label>Categoría</label>
+                    <input type="text" id="categoria" required>
+                </div>
+
+                <div class="grupo">
+                    <label>Monto</label>
+                    <input type="number" id="monto" required>
+                </div>
+
+                <div class="grupo">
+                    <label>Fecha</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <button type="submit">Guardar Movimiento</button>
+
+            </form>
+        </section>
+
+        <!-- RESUMEN -->
+        <section class="resumen">
+
+            <div class="card ingreso">
+                <h3>Total Ingresos</h3>
+                <p id="totalIngresos">Q 0.00</p>
+            </div>
+
+            <div class="card egreso">
+                <h3>Total Egresos</h3>
+                <p id="totalEgresos">Q 0.00</p>
+            </div>
+
+            <div class="card balance">
+                <h3>Utilidad / Pérdida</h3>
+                <p id="balanceTotal">Q 0.00</p>
+            </div>
+
+        </section>
+
+        <!-- TABLA -->
+        <section class="tabla-section">
+            <h2>Movimientos Registrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Categoría</th>
+                        <th>Monto</th>
+                        <th>Fecha</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaMovimientos">
+
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ESTADO DE RESULTADOS -->
+        <section class="estado-resultados">
+
+            <h2>Estado de Resultados</h2>
+
+            <div class="estado-card">
+                <p><strong>Ingresos Totales:</strong> <span id="estadoIngresos">Q 0.00</span></p>
+
+                <p><strong>Egresos Totales:</strong> <span id="estadoEgresos">Q 0.00</span></p>
+
+                <hr>
+
+                <p><strong>Resultado Neto:</strong> <span id="estadoResultado">Q 0.00</span></p>
+            </div>
+
+        </section>
+
+        <!-- GRAFICA -->
+        <section class="grafica">
+
+            <h2>Resumen Financiero</h2>
+
+            <canvas id="graficaFinanzas"></canvas>
+
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
